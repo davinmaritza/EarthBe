@@ -1,0 +1,23 @@
+{
+  "inside": [
+    { "test": "G-1", "lat": -12.0, "lon": 94.0, "id": "r00c00" },
+    { "test": "G-2", "lat": 6.999, "lon": 141.999, "id": "r18c47" },
+    { "test": "G-4", "lat": -6.2, "lon": 106.8, "id": "r05c12" },
+    { "test": "G-4", "lat": -0.5, "lon": 100.0, "id": "r11c06" },
+    { "test": "G-4", "lat": 0.0, "lon": 100.0, "id": "r12c06" }
+  ],
+  "outside": [
+    { "test": "G-3", "lat": 7.0, "lon": 120.0 },
+    { "test": "G-3", "lat": 0.0, "lon": 142.0 },
+    { "test": "G-3", "lat": -12.001, "lon": 120.0 },
+    { "test": "G-3", "lat": 0.0, "lon": 93.999 }
+  ],
+  "neighbour_counts": [
+    { "test": "G-5", "id": "r00c00", "count": 4 },
+    { "test": "G-5", "id": "r18c47", "count": 4 },
+    { "test": "G-5", "id": "r00c10", "count": 6 },
+    { "test": "G-5", "id": "r09c47", "count": 6 },
+    { "test": "G-5", "id": "r09c20", "count": 9 }
+  ],
+  "invalid_ids": ["r19c00", "r00c48", "r0c0", "r99c99", "c00r00", "", "r+1c01", "r00c000", "r0é00"]
+}

@@ -1,0 +1,342 @@
+{
+  "version": "0.1.0",
+  "trained_at": "2027-01-01T16:20:42+00:00",
+  "features": [
+    "clim_rate",
+    "n45_cell_7",
+    "n45_cell_30",
+    "n45_cell_90",
+    "n45_cell_365",
+    "n45_near_7",
+    "n45_near_30",
+    "n45_near_90",
+    "n45_near_365",
+    "max_mag_near_30",
+    "max_mag_near_365",
+    "log_energy_near_30",
+    "log_energy_near_365",
+    "days_since_m5_near",
+    "mean_depth_near_365"
+  ],
+  "sigma": 0.5,
+  "catalog": {
+    "source": "USGS",
+    "events": 39618,
+    "end": "2027-01-01T00:00:00+00:00",
+    "m5_since_1976": 13217
+  },
+  "split": {
+    "train": [
+      "1991-01-01",
+      "2014-12-02"
+    ],
+    "validation": [
+      "2015-01-01",
+      "2018-11-29"
+    ],
+    "test": [
+      "2019-01-01",
+      "2026-12-01"
+    ]
+  },
+  "horizons": {
+    "7": {
+      "file": "forecast_7d.onnx",
+      "sha256": "8ecb6dfed98a2c7d371ec6f6415b2d8a17bd5292b9e41b0f882895c9b84cabe2",
+      "parameters": {
+        "num_leaves": 31,
+        "min_child_samples": 1000,
+        "trees": 152
+      },
+      "calibration": {
+        "method": "none"
+      },
+      "climatology_scale": 0.7789371907711029,
+      "importance": {
+        "clim_rate": 0.4585,
+        "n45_cell_7": 0.0138,
+        "n45_cell_30": 0.0317,
+        "n45_cell_90": 0.0153,
+        "n45_cell_365": 0.2889,
+        "n45_near_7": 0.0062,
+        "n45_near_30": 0.0062,
+        "n45_near_90": 0.0108,
+        "n45_near_365": 0.0611,
+        "max_mag_near_30": 0.0075,
+        "max_mag_near_365": 0.0063,
+        "log_energy_near_30": 0.0167,
+        "log_energy_near_365": 0.0235,
+        "days_since_m5_near": 0.0305,
+        "mean_depth_near_365": 0.023
+      },
+      "test": {
+        "brier_skill": 0.013454296046064296,
+        "brier_skill_95": [
+          0.0007616015442689528,
+          0.028882042647075064
+        ],
+        "brier_skill_vs_uncalibrated": 0.015294755398633786,
+        "log_loss": {
+          "model": 0.019498088947457484,
+          "climatology": 0.019974108785390854
+        },
+        "pr_auc": {
+          "model": 0.06650914003065822,
+          "climatology": 0.03858838273924147
+        },
+        "forecast_to_observed": 1.0811349632069878,
+        "climatology_to_observed": 1.1045419135745576,
+        "positive_rate": 0.0038165310619544027,
+        "per_year": {
+          "2019": {
+            "forecast": 218.45659408969493,
+            "observed": 215
+          },
+          "2020": {
+            "forecast": 190.09602737587338,
+            "observed": 151
+          },
+          "2021": {
+            "forecast": 186.59870577484406,
+            "observed": 186
+          },
+          "2022": {
+            "forecast": 190.56047665490536,
+            "observed": 177
+          },
+          "2023": {
+            "forecast": 195.11028801510403,
+            "observed": 177
+          },
+          "2024": {
+            "forecast": 186.02696139949063,
+            "observed": 146
+          },
+          "2025": {
+            "forecast": 183.04309635980454,
+            "observed": 172
+          },
+          "2026": {
+            "forecast": 208.02333231155228,
+            "observed": 217
+          }
+        },
+        "reliability": [
+          {
+            "from": 0,
+            "to": 0.001,
+            "count": 230304,
+            "forecast": 0.00020502736243334423,
+            "observed": 0.0001346046964012783
+          },
+          {
+            "from": 0.001,
+            "to": 0.005,
+            "count": 68561,
+            "forecast": 0.002808795810024962,
+            "observed": 0.002669155934131649
+          },
+          {
+            "from": 0.005,
+            "to": 0.01,
+            "count": 36951,
+            "forecast": 0.007228338732542816,
+            "observed": 0.006928093962274363
+          },
+          {
+            "from": 0.01,
+            "to": 0.02,
+            "count": 26181,
+            "forecast": 0.013761241633010462,
+            "observed": 0.012757343111416677
+          },
+          {
+            "from": 0.02,
+            "to": 0.05,
+            "count": 11498,
+            "forecast": 0.030154963685288316,
+            "observed": 0.029918246651591582
+          },
+          {
+            "from": 0.05,
+            "to": 0.1,
+            "count": 3467,
+            "forecast": 0.06658986938845612,
+            "observed": 0.05768676088837612
+          },
+          {
+            "from": 0.1,
+            "to": 0.2,
+            "count": 462,
+            "forecast": 0.13045947032988456,
+            "observed": 0.09740259740259741
+          },
+          {
+            "from": 0.2,
+            "to": 0.4,
+            "count": 98,
+            "forecast": 0.2616087520050988,
+            "observed": 0.24489795918367346
+          },
+          {
+            "from": 0.4,
+            "to": 1,
+            "count": 46,
+            "forecast": 0.5923220969594235,
+            "observed": 0.5217391304347826
+          }
+        ],
+        "passes_gate": true
+      }
+    },
+    "30": {
+      "file": "forecast_30d.onnx",
+      "sha256": "12c93575f0676f245fca264dda28561c97da2a4af2c5836b5adba78e2143d46b",
+      "parameters": {
+        "num_leaves": 15,
+        "min_child_samples": 200,
+        "trees": 314
+      },
+      "calibration": {
+        "method": "none"
+      },
+      "climatology_scale": 0.7306087911128998,
+      "importance": {
+        "clim_rate": 0.549,
+        "n45_cell_7": 0.0023,
+        "n45_cell_30": 0.0062,
+        "n45_cell_90": 0.0149,
+        "n45_cell_365": 0.2711,
+        "n45_near_7": 0.0006,
+        "n45_near_30": 0.0042,
+        "n45_near_90": 0.0071,
+        "n45_near_365": 0.0676,
+        "max_mag_near_30": 0.0031,
+        "max_mag_near_365": 0.007,
+        "log_energy_near_30": 0.0071,
+        "log_energy_near_365": 0.0183,
+        "days_since_m5_near": 0.0192,
+        "mean_depth_near_365": 0.0221
+      },
+      "test": {
+        "brier_skill": 0.008579345433076258,
+        "brier_skill_95": [
+          0.001629759408896339,
+          0.01699646619485853
+        ],
+        "brier_skill_vs_uncalibrated": 0.019296585583496006,
+        "log_loss": {
+          "model": 0.057264125275890906,
+          "climatology": 0.058217763900756836
+        },
+        "pr_auc": {
+          "model": 0.154552490885784,
+          "climatology": 0.13706623934298887
+        },
+        "forecast_to_observed": 1.063382365254241,
+        "climatology_to_observed": 1.090471122634243,
+        "positive_rate": 0.015043647766759895,
+        "per_year": {
+          "2019": {
+            "forecast": 821.3161828574182,
+            "observed": 773
+          },
+          "2020": {
+            "forecast": 755.1140870556906,
+            "observed": 645
+          },
+          "2021": {
+            "forecast": 737.6471245630356,
+            "observed": 725
+          },
+          "2022": {
+            "forecast": 755.6308072620081,
+            "observed": 725
+          },
+          "2023": {
+            "forecast": 759.6298551474349,
+            "observed": 714
+          },
+          "2024": {
+            "forecast": 734.8157156823822,
+            "observed": 600
+          },
+          "2025": {
+            "forecast": 724.1031129493965,
+            "observed": 708
+          },
+          "2026": {
+            "forecast": 751.7549491267227,
+            "observed": 790
+          }
+        },
+        "reliability": [
+          {
+            "from": 0,
+            "to": 0.001,
+            "count": 178164,
+            "forecast": 0.0002846340837835608,
+            "observed": 0.0001627713791787342
+          },
+          {
+            "from": 0.001,
+            "to": 0.005,
+            "count": 56512,
+            "forecast": 0.0021480999843753097,
+            "observed": 0.002194224235560589
+          },
+          {
+            "from": 0.005,
+            "to": 0.01,
+            "count": 22465,
+            "forecast": 0.007293145037475228,
+            "observed": 0.006320943690184732
+          },
+          {
+            "from": 0.01,
+            "to": 0.02,
+            "count": 36939,
+            "forecast": 0.014814276254386551,
+            "observed": 0.013156826118736295
+          },
+          {
+            "from": 0.02,
+            "to": 0.05,
+            "count": 52264,
+            "forecast": 0.0327920264004612,
+            "observed": 0.030613806826878923
+          },
+          {
+            "from": 0.05,
+            "to": 0.1,
+            "count": 20018,
+            "forecast": 0.06850365181891947,
+            "observed": 0.067888899990009
+          },
+          {
+            "from": 0.1,
+            "to": 0.2,
+            "count": 7658,
+            "forecast": 0.1432629953142967,
+            "observed": 0.14102898929224342
+          },
+          {
+            "from": 0.2,
+            "to": 0.4,
+            "count": 3257,
+            "forecast": 0.2501258181343887,
+            "observed": 0.22566779244703716
+          },
+          {
+            "from": 0.4,
+            "to": 1,
+            "count": 291,
+            "forecast": 0.549571924091991,
+            "observed": 0.42955326460481097
+          }
+        ],
+        "passes_gate": true
+      }
+    }
+  }
+}

@@ -1,0 +1,115 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+import { mockApi } from './api';
+
+test.beforeEach(({ page }) => mockApi(page));
+
+const tableRows = (page: Page) => page.locator('tbody tr');
+
+test.describe('W-10: axe tanpa pelanggaran', () => {
+	for (const path of ['/', '/peta', '/metode', '/en', '/en/map', '/en/method']) {
+		for (const width of [1280, 375]) {
+			test(`${path} pada ${width} px`, async ({ page }) => {
+				await page.setViewportSize({ width, height: 800 });
+				await page.goto(path);
+				await expect(page.locator('html')).toHaveAttribute('lang', path.startsWith('/en') ? 'en' : 'id');
+				if (!/met/.test(path)) {
+					await page.locator('.tabs label').last().click();
+					await expect(tableRows(page)).toHaveCount(912);
+					await tableRows(page).first().getByRole('button').click();
+					await expect(page.locator('.panel dd').first()).toHaveText('3');
+				}
+				const { violations } = await new AxeBuilder({ page })
+					.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
+					.analyze();
+				expect(
+					violations.map(({ id, nodes }) => `${id}: ${nodes.slice(0, 3).map((n) => n.target)}`)
+				).toEqual([]);
+				const overflow = await page.evaluate(
+					() => document.documentElement.scrollWidth - document.documentElement.clientWidth
+				);
+				expect(overflow).toBe(0);
+			});
+		}
+	}
+});
+
+test('W-9: alur peta selesai dengan keyboard saja', async ({ page }) => {
+	await page.goto('/peta');
+	await expect(page.getByText('52 km', { exact: false })).toHaveCount(0);
+	const focused = page.locator(':focus');
+	const tabTo = async (matches: () => Promise<boolean>) => {
+		for (let i = 0; i < 30; i++) {
+			await page.keyboard.press('Tab');
+			if (await matches()) return;
+		}
+		throw new Error('Tidak tercapai dengan Tab');
+	};
+
+	// Pindah ke tabel, lalu buka sel dengan peluang tertinggi.
+	await tabTo(async () => (await focused.getAttribute('name')) === 'daftar');
+	await page.keyboard.press('ArrowRight');
+	await expect(tableRows(page)).toHaveCount(912);
+	await tabTo(async () => (await focused.textContent())!.includes('Sekitar Jakarta'));
+	await page.keyboard.press('Enter');
+	await expect(page.locator('.panel')).toContainText('30%');
+	await expect(focused).toHaveText(/Sekitar Jakarta/);
+
+	// Esc menutup panel dan mengembalikan fokus ke baris tabel.
+	await page.keyboard.press('Escape');
+	await expect(page.locator('.panel')).toHaveCount(0);
+	await expect(focused).toHaveClass(/cell/);
+
+	await page.getByRole('radio', { name: '30 hari' }).focus();
+	await page.keyboard.press('ArrowLeft');
+	await expect(tableRows(page).first()).toContainText('7,0%');
+});
+
+test('pilihan bahasa membuka halaman yang sama', async ({ page }) => {
+	await page.goto('/metode');
+	await page.getByRole('link', { name: 'EN' }).click();
+	await expect(page).toHaveURL('/en/method');
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText(/How these/);
+	await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+});
+
+test('peta 2D: pilih sel, perbesar, dan kembali ke globe', async ({ page }) => {
+	await page.goto('/peta');
+	await page.getByRole('button', { name: 'Peta 2D' }).click();
+	const jakarta = page.locator('[data-cell="r05c12"]');
+	await jakarta.click({ force: true });
+	await expect(page.locator('.panel')).toContainText('Sekitar Jakarta');
+	const before = (await jakarta.boundingBox())!.width;
+	await page.getByRole('button', { name: 'Perbesar' }).click();
+	expect((await jakarta.boundingBox())!.width).toBeGreaterThan(before * 1.4);
+	await page.getByRole('button', { name: 'Globe' }).click();
+	await expect(page.locator('[data-cell]')).toHaveCount(0);
+});
+
+test('W-8: gerak dikurangi tidak menjalankan animasi', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto('/');
+	await expect(page.locator('.note').first()).toBeAttached();
+	await page.waitForTimeout(1500);
+	const shot = () => page.locator('canvas').screenshot();
+	const first = await shot();
+	await page.waitForTimeout(700);
+	expect((await shot()).equals(first)).toBe(true);
+	// Sedikit gulir di dalam bagian yang sama tidak mengubah gambar.
+	const anchor = () => page.locator('.note').first().getAttribute('style');
+	const before = await anchor();
+	await page.mouse.wheel(0, 120);
+	await page.waitForTimeout(500);
+	expect(await anchor()).toBe(before);
+});
+
+test('W-11: meninggalkan halaman melepas konteks WebGL', async ({ page }) => {
+	await page.goto('/');
+	await expect(page.locator('.note').first()).toBeAttached();
+	const canvas = await page.locator('canvas').elementHandle();
+	await page.locator('header').getByRole('link', { name: 'Metode' }).click();
+	await expect(page).toHaveURL('/metode');
+	const lost = () =>
+		canvas!.evaluate((node) => (node as HTMLCanvasElement).getContext('webgl2')?.isContextLost());
+	await expect.poll(lost).toBe(true);
+});

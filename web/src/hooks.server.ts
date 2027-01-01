@@ -1,0 +1,8 @@
+import type { Handle } from '@sveltejs/kit/hooks';
+import { localeOf } from '#lib/i18n/index.js';
+
+/** Mengisi atribut bahasa di `app.html`. */
+export const handle: Handle = ({ event, resolve }) =>
+	resolve(event, {
+		transformPageChunk: ({ html }) => html.replace('%lang%', localeOf(event.url.pathname))
+	});

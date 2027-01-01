@@ -1,0 +1,16 @@
+[package]
+name = "earthbe-store"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+earthbe-core = { path = "../core" }
+serde = { version = "1", features = ["derive"] }
+sqlx = { version = "0.9.1", default-features = false, features = ["macros", "migrate", "runtime-tokio", "sqlite"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[lints]
+workspace = true

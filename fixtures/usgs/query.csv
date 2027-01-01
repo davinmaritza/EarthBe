@@ -1,0 +1,3 @@
+time,latitude,longitude,depth,mag,magType,nst,gap,dmin,rms,net,id,updated,place,type,horizontalError,depthError,magError,magNst,status,locationSource,magSource
+2026-12-31T11:37:04.620Z,-2.1748,138.0829,25.572,5.1,mb,46,70,2.636,0.86,us,us7000u9kz,2026-12-31T11:57:00.040Z,"248 km ESE of Biak, Indonesia",earthquake,9.09,5.574,0.081,49,reviewed,us,us
+2026-12-31T02:17:00.127Z,-9.4194,111.8264,67,6,mww,162,17,6.131,0.76,us,us7000u9hv,2027-01-01T08:51:11.499Z,"144 km S of Boyolangu, Indonesia",earthquake,8.75,1.87,0.054,33,reviewed,us,us
