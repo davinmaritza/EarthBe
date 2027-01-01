@@ -1,6 +1,11 @@
 <div align="center">
 
-# EarthBe
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/earthbe-horizontal-reversed.svg">
+    <img src="docs/brand/earthbe-horizontal-color.svg" alt="EarthBe" width="360">
+  </picture>
+</h1>
 
 **Earthquake probability for Indonesia, told as a 3D story and backed by published scores.**
 

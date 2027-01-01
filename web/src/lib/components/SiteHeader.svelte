@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { paths, texts, type Locale, type Page } from '#lib/i18n/index.js';
+	import Logo from './Logo.svelte';
 
 	interface Props {
 		locale: Locale;
@@ -20,7 +21,7 @@
 </script>
 
 <header class={{ floating, night, hidden }}>
-	<a class="brand" href={paths[locale].home}>EarthBe</a>
+	<a class="brand" href={paths[locale].home}><Logo />EarthBe</a>
 	<nav aria-label={t.label}>
 		{#if page === 'home'}
 			<a href="#peta">{t.jump}</a>
@@ -92,6 +93,7 @@
 	}
 
 	.brand {
+		gap: 0.5rem;
 		font-family: var(--font-title);
 		font-size: 1.25rem;
 		font-weight: 600;
