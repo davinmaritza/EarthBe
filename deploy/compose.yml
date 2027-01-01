@@ -1,0 +1,56 @@
+# API, peramal, dan tunnel EarthBe. Cara memakai: deploy/README.md
+name: earthbe
+
+x-service: &service
+  restart: unless-stopped
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  logging:
+    driver: json-file
+    options: { max-size: 5m, max-file: "3" }
+
+services:
+  api:
+    <<: *service
+    build:
+      context: ..
+      dockerfile: deploy/api.Dockerfile
+    environment:
+      EARTHBE_ADDR: 0.0.0.0:8080
+      EARTHBE_ALLOWED_ORIGIN: https://earthbe.seinsui.cv
+      # Portnya tidak dibuka di server, jadi semua permintaan datang lewat tunnel.
+      EARTHBE_TRUST_PROXY: "true"
+    volumes:
+      - ../data:/app/data
+      - ../models:/app/models:ro
+    # Server berhenti dengan rapi saat menerima sinyal yang sama dengan Ctrl+C.
+    stop_signal: SIGINT
+    mem_limit: 256m
+    cpus: 1
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/api/v1/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+
+  forecast:
+    <<: *service
+    build:
+      context: ..
+      dockerfile: deploy/forecast.Dockerfile
+    volumes:
+      - ../data:/app/data:ro
+      - ../models:/app/models
+    mem_limit: 768m
+    cpus: 1
+
+  tunnel:
+    <<: *service
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate run
+    env_file:
+      - path: .env
+        required: false
+    depends_on: [api]
+    mem_limit: 128m
+    profiles: [tunnel]
