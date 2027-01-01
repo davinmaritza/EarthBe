@@ -8,11 +8,15 @@
 		floating?: boolean;
 		night?: boolean;
 		hidden?: boolean;
+		/** Pilihan peta yang dibawa saat bahasa diganti, misalnya `?cell=r05c12`. */
+		query?: string;
 	}
-	let { locale, page, floating = false, night = false, hidden = false }: Props = $props();
+	let { locale, page, floating = false, night = false, hidden = false, query = '' }: Props = $props();
 
 	const t = $derived(texts[locale].nav);
 	const other = $derived(locale === 'id' ? 'en' : 'id');
+	/** Di beranda, pilihan sel ada di bagian peta. */
+	const kept = $derived(query && page === 'home' ? `${query}#peta` : query);
 </script>
 
 <header class={{ floating, night, hidden }}>
@@ -26,7 +30,12 @@
 		<a href={paths[locale].method} aria-current={page === 'method' ? 'page' : undefined}>
 			{t.method}
 		</a>
-		<a href={paths[other][page]} hreflang={other} lang={other} aria-label={t.otherLabel}>{t.other}</a>
+		<a
+			href="{paths[other][page]}{kept}"
+			hreflang={other}
+			lang={other}
+			aria-label={t.otherLabel}>{t.other}</a
+		>
 	</nav>
 </header>
 
@@ -45,11 +54,15 @@
 		inset: 0 0 auto;
 		pointer-events: none;
 		transition: color 220ms;
+		/* Batu dan gempa lewat di belakang menu. Warnanya mengikuti latar cerita. */
+		background: linear-gradient(
+			color-mix(in oklab, var(--basalt) var(--night, 100%), var(--paper)) 60%,
+			transparent
+		);
 	}
 
 	.night {
 		--focus: var(--ember);
-		background: linear-gradient(var(--basalt), transparent);
 		color: var(--paper);
 	}
 

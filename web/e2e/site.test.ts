@@ -75,6 +75,53 @@ test('pilihan bahasa membuka halaman yang sama', async ({ page }) => {
 	await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
+test('pilihan sel dan rentang bertahan saat bahasa diganti dan halaman dimuat ulang', async ({ page }) => {
+	await page.goto('/peta');
+	await page.locator('.tabs label').last().click();
+	await tableRows(page).first().getByRole('button').click();
+	await page.getByRole('radio', { name: '7 hari' }).check({ force: true });
+	await expect(page).toHaveURL('/peta?cell=r05c12&days=7');
+	await page.getByRole('link', { name: 'EN' }).click();
+	await expect(page).toHaveURL('/en/map?cell=r05c12&days=7');
+	await expect(page.locator('.panel')).toContainText('Near Jakarta');
+	await expect(page.getByRole('radio', { name: '7 days' })).toBeChecked();
+	await page.reload();
+	await expect(page.locator('.panel')).toContainText('Near Jakarta');
+	await page.keyboard.press('Escape');
+	await expect(page).toHaveURL('/en/map?days=7');
+});
+
+for (const [path, heading, home] of [
+	['/tidak-ada', 'Halaman ini tidak ada.', '/'],
+	['/en/nothing', 'This page does not exist.', '/en']
+]) {
+	test(`alamat salah ${path} memberi jalan kembali`, async ({ page }) => {
+		const response = await page.goto(path);
+		expect(response!.status()).toBe(404);
+		await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading);
+		await expect(page.locator('main a').first()).toHaveAttribute('href', home);
+		const { violations } = await new AxeBuilder({ page }).analyze();
+		expect(violations.map(({ id }) => id)).toEqual([]);
+	});
+}
+
+test('menu cerita punya latar sendiri saat batu lewat di belakangnya', async ({ page }) => {
+	await page.goto('/');
+	const header = page.locator('header.floating');
+	const top = () => header.evaluate((node) => getComputedStyle(node).backgroundImage);
+	expect(await top()).toContain('linear-gradient');
+});
+
+test.describe('tanpa JavaScript', () => {
+	test.use({ javaScriptEnabled: false });
+	test('gambar batu dan keterangan peta tetap tampil', async ({ page }) => {
+		await page.goto('/');
+		await expect(page.locator('.stage img')).toBeVisible();
+		await page.goto('/peta');
+		await expect(page.locator('.notices .notice')).toBeVisible();
+	});
+});
+
 test('peta 2D: pilih sel, perbesar, dan kembali ke globe', async ({ page }) => {
 	await page.goto('/peta');
 	await page.getByRole('button', { name: 'Peta 2D' }).click();

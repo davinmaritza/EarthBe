@@ -83,6 +83,7 @@ describe('keadaan data', () => {
 		api.events = fail;
 		await state.load();
 		expect(page()).toContain('tidak bisa dimuat');
+		expect(page()).toContain('Daftar gempa belum tersedia.');
 		expect(page()).toContain('Coba lagi');
 		expect(page()).toContain('https://www.bmkg.go.id');
 

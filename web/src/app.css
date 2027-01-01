@@ -15,7 +15,7 @@
 	--font-body: 'Schibsted Grotesk Variable', system-ui, sans-serif;
 	--font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 
-	--text-hero: clamp(2.75rem, 7vw, 6.5rem);
+	--text-hero: clamp(2.75rem, 7vw, max(6.5rem, 5.2vw));
 	--text-title: clamp(2rem, 3.6vw, 3.25rem);
 	--text-heading: 1.5rem;
 	--text-body: 1.0625rem;

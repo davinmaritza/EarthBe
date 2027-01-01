@@ -127,6 +127,25 @@ async fn assert_problem(app: &Router, path: &str, status: StatusCode) {
 }
 
 #[tokio::test]
+async fn responses_are_compressed_only_when_asked() {
+    let app = app(ISSUED).await;
+    let path = "/forecast?horizon=7";
+    let (status, headers, _) = send(&app, path, &[("accept-encoding", "gzip, br")]).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(headers[header::CONTENT_ENCODING], "gzip");
+    let vary: Vec<_> = headers.get_all(header::VARY).iter().collect();
+    assert!(vary.iter().any(|v| *v == "accept-encoding"), "{vary:?}");
+
+    let etag = headers[header::ETAG].to_str().unwrap();
+    let again = [("accept-encoding", "gzip"), ("if-none-match", etag)];
+    assert_eq!(send(&app, path, &again).await.0, StatusCode::NOT_MODIFIED);
+
+    let (_, plain, body) = send(&app, path, &[]).await;
+    assert!(!plain.contains_key(header::CONTENT_ENCODING));
+    assert_eq!(body["cells"].as_array().unwrap().len(), 912);
+}
+
+#[tokio::test]
 async fn a1_forecast_has_912_unique_cells_and_its_source() {
     let app = app(ISSUED).await;
     let (status, headers, body) = send(&app, "/forecast?horizon=7", &[]).await;

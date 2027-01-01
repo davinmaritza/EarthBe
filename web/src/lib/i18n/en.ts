@@ -60,6 +60,15 @@ export const en: Texts = {
 		official: 'Official warnings and information come only from'
 	},
 
+	error: {
+		missing: 'This page does not exist.',
+		missingBody: 'The address may be mistyped or may have changed.',
+		broken: 'This page could not be loaded.',
+		brokenBody: 'Reload the page, or open one of the pages below.',
+		home: 'Go to the home page',
+		map: 'Open the map'
+	},
+
 	footer: 'Earthquake data: USGS. Coastlines: Natural Earth.',
 
 	sources: { model: 'AI model', climatology: 'Long-term statistics' },
@@ -75,6 +84,8 @@ export const en: Texts = {
 		quakesHint: 'M4.5 and up, from the USGS catalog. Times are in WIB (UTC+7).',
 		noQuakes: 'No M4.5+ earthquakes in the past year.',
 		loadingQuakes: 'Loading earthquakes…',
+		noList: 'The earthquake list is not available yet.',
+		needsScript: 'This map needs JavaScript.',
 		cells: 'Probability for all cells',
 		cellsHint: (horizon) =>
 			`At least one M5+ earthquake within ${horizon} days. Select a column heading to sort.`,

@@ -122,7 +122,9 @@
 			</ol>
 		{:else if explore.events}
 			<p>{t.noQuakes}</p>
-		{:else if !explore.eventsFailed}
+		{:else if explore.eventsFailed}
+			<p>{t.noList}</p>
+		{:else}
 			<p>{t.loadingQuakes}</p>
 			<div class="skeleton" aria-hidden="true">
 				{#each { length: 5 } as _, i (i)}<i></i>{/each}
@@ -137,6 +139,7 @@
 	{/if}
 
 	<div class="notices">
+		<noscript><p class="notice">{t.needsScript}</p></noscript>
 		{#if failed}
 			<div class="notice" role="alert">
 				<p>

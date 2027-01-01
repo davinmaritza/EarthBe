@@ -50,6 +50,8 @@ describe('waktu dan tempat', () => {
 	it.each([
 		['248 km ESE of Biak, Indonesia', '248 km timur-tenggara Biak'],
 		['12 km N of Dili, Timor Leste', '12 km utara Dili, Timor Leste'],
+		['115 km E of Sarangani, Philippines', '115 km timur Sarangani, Filipina'],
+		['80 km W of Vanimo, Papua New Guinea', '80 km barat Vanimo, Papua Nugini'],
 		['Banda Sea', 'Laut Banda'],
 		['off the coast of Aceh', 'off the coast of Aceh'],
 		['', 'Lokasi tidak disebutkan']

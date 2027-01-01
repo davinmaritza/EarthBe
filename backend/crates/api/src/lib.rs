@@ -14,7 +14,10 @@ use axum::{
     routing::get,
 };
 use earthbe_store::{Error, Store};
-use tower_http::cors::{AllowOrigin, CorsLayer};
+use tower_http::{
+    compression::CompressionLayer,
+    cors::{AllowOrigin, CorsLayer},
+};
 
 pub use forecast_file::parse_forecast;
 use limit::Limiter;
@@ -66,5 +69,6 @@ pub fn router(store: Store, clock: Clock, settings: Settings) -> Result<Router, 
         .nest("/api/v1", api)
         .fallback(async || Problem::not_found("Alamat ini tidak ada."))
         .layer(middleware::from_fn_with_state(limiter, limit::enforce))
+        .layer(CompressionLayer::new())
         .layer(cors))
 }

@@ -129,18 +129,21 @@ export function createWorld({ canvas, reducedMotion, onAnchors, onPick, onStats 
 		};
 	}
 
+	/** Jarak kamera di layar peta, supaya lebar Indonesia muat pada `zoom` 1. */
+	function mapDistance(zoom: number): number {
+		const space = region(1);
+		const fit = Math.max((0.74 * height) / space.w, (0.5 * height) / space.h);
+		return RADIUS * 0.913 + fit / Math.tan((FOV / 2) * RAD) / zoom;
+	}
+
 	function placeCamera(t: number): void {
 		const data = sweep(3.1, 3.95, t);
 		const space = region(data);
-		const reach = Math.tan((FOV / 2) * RAD);
 		// Pada layar tegak kamera mundur supaya objek tetap muat.
 		const story = Math.max(8.2 * (height / space.h), (6.7 * height) / space.w);
 		const opened = sweep(0.2, 0.95, t) * (1 - sweep(1.2, 1.7, t));
-		// Lebar Indonesia di permukaan bola, diukur dari bidang tepinya.
-		const fit = Math.max((0.74 * height) / space.w, (0.5 * height) / space.h) / reach;
-		const near = RADIUS * 0.913 + fit / view.zoom;
 		const globeView = sweep(2.35, 2.9, t);
-		const distance = mix(story * (1 + (width > 800 ? 0.17 : 0.34) * opened), near, data);
+		const distance = mix(story * (1 + (width > 800 ? 0.17 : 0.34) * opened), mapDistance(view.zoom), data);
 		const aside = width > 800 ? 0.35 * opened : 0;
 
 		camera.position.set(aside, mix(0.85, 0, globeView), distance);
@@ -254,13 +257,13 @@ export function createWorld({ canvas, reducedMotion, onAnchors, onPick, onStats 
 		refresh();
 	}
 
-	function degreesPerPixel(): number {
-		const surface = (camera.position.z - RADIUS) * Math.tan((FOV / 2) * RAD) * 2;
+	function degreesPerPixel(distance = camera.position.z): number {
+		const surface = (distance - RADIUS) * Math.tan((FOV / 2) * RAD) * 2;
 		return surface / height / RADIUS / RAD;
 	}
 	/** Selisih bujur supaya titik tampil di tengah ruang di kiri panel. */
 	const panelOffset = (zoom: number) =>
-		width > 800 ? (PANEL_WIDTH / 2) * degreesPerPixel() * Math.min(view.zoom / zoom, 1) : 0;
+		width > 800 ? (PANEL_WIDTH / 2) * degreesPerPixel(mapDistance(zoom)) : 0;
 
 	const raycaster = new Raycaster();
 	const sphere = new Sphere(new Vector3(), RADIUS);
