@@ -14,7 +14,7 @@ await page.waitForTimeout(3000);
 const result = await page.evaluate(async () => {
 	const gl = document.createElement('canvas').getContext('webgl');
 	const gpu = gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL);
-	const canvas = document.querySelector('canvas');
+	const canvas = document.querySelector('.stage canvas');
 	async function record(seconds, step) {
 		const gaps = [];
 		const start = performance.now();

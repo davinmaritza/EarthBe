@@ -21,3 +21,5 @@ Semua teks ada di `src/lib/i18n/`. Halaman metode membaca `models/metadata.json`
 Garis pantai di `src/lib/data/coast.json` dibuat dengan `node scripts/coast.mjs`.
 
 Tambahkan `?ukur` pada alamat untuk menampilkan fps dan jumlah segitiga.
+
+Gambar di README utama diambil dengan `node scripts/screenshots.mjs`.

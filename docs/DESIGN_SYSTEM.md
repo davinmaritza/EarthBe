@@ -102,6 +102,7 @@ Font disimpan di server sendiri sebagai WOFF2 dengan subset latin. Paragraf maks
 | `--ease-in-out` | `cubic-bezier(0.65, 0, 0.35, 1)` | Kamera |
 
 - Gerak cerita mengikuti scroll, jadi pengunjung bisa berhenti dan mundur.
+- Teks masuk memakai `--ease-out` selama 700 sampai 1100 ms, dengan jeda 45 sampai 70 ms antar kata.
 - Objek melayang bergerak pelan, maksimal 6 px dengan periode 6 detik.
 - Tidak ada getaran layar untuk menirukan gempa.
 - `prefers-reduced-motion`: gambar diam per bagian, tanpa Lenis, tanpa gerak ambien.

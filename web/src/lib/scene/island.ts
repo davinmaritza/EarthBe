@@ -91,6 +91,53 @@ function addForest(ground: Group): void {
 	ground.add(crowns, trunks);
 }
 
+/** Kerikil yang terlepas di dua celah saat lapisan terbelah. */
+function buildDebris() {
+	const random = seeded(61);
+	const mesh = new InstancedMesh(
+		new IcosahedronGeometry(0.035, 0),
+		new MeshStandardMaterial({ flatShading: true, roughness: 1 }),
+		130
+	);
+	mesh.frustumCulled = false;
+	const color = new Color();
+	const pebbles = Array.from({ length: mesh.count }, (_, i) => {
+		const gap = i % 2;
+		const [x, , z] = surfacePoint(
+			0.72 + random() * 0.42,
+			random() * Math.PI * 2,
+			LAYERS[gap].bottom
+		);
+		const shades = gap ? PALETTE.ember : PALETTE.soil;
+		mesh.setColorAt(i, color.set(shades[Math.floor(random() * 3)]));
+		return { gap, x, z, level: random(), size: 0.35 + random() * 1.1, phase: random() * 6.28 };
+	});
+	const place = new Object3D();
+
+	return {
+		mesh,
+		move(offsets: number[], elapsed: number) {
+			mesh.visible = offsets[0] > 0.01;
+			if (!mesh.visible) return;
+			pebbles.forEach(({ gap, x, z, level, size, phase }, i) => {
+				const open = offsets[gap] - offsets[gap + 1];
+				const spread = 1 + open * 0.25 * level;
+				const middle = -LAYERS[gap].bottom + offsets[gap + 1] + open * (0.1 + 0.8 * level);
+				place.position.set(
+					x * spread,
+					middle + Math.sin(elapsed * 0.9 + phase) * 0.03 * open,
+					z * spread
+				);
+				place.rotation.set(phase + elapsed * 0.25, phase * 2 + elapsed * 0.18, 0);
+				place.scale.setScalar(size * Math.min(open * 2, 1));
+				place.updateMatrix();
+				mesh.setMatrixAt(i, place.matrix);
+			});
+			mesh.instanceMatrix.needsUpdate = true;
+		}
+	};
+}
+
 function buildRoots(): InstancedMesh {
 	const random = seeded(7);
 	const shards = new InstancedMesh(
@@ -126,6 +173,8 @@ export function buildIsland() {
 	});
 	addForest(layers[0]);
 	layers[2].add(buildRoots());
+	const debris = buildDebris();
+	group.add(debris.mesh);
 
 	// Cahaya panas hanya terlihat saat kerak dan mantel terpisah.
 	const glow = new PointLight('#ff7a2e', 0, 3, 1.6);
@@ -143,9 +192,10 @@ export function buildIsland() {
 
 	return {
 		group,
-		open(progress: number) {
+		open(progress: number, elapsed: number) {
 			offsets = layerOffsets(progress);
 			layers.forEach((layer, i) => (layer.position.y = offsets[i]));
+			debris.move(offsets, elapsed);
 			const gap = offsets[1] - offsets[2];
 			glow.position.y = -1.2 - gap / 2;
 			glow.intensity = gap * 2.5;

@@ -81,7 +81,7 @@
 <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions, a11y_no_interactive_element_to_noninteractive_role -->
 <canvas
 	bind:this={canvas}
-	class={{ open, failed: explore.globeFailed }}
+	class={{ open, ready: world, failed: explore.globeFailed }}
 	tabindex={open ? 0 : -1}
 	aria-hidden={!open}
 	role="application"
@@ -96,6 +96,18 @@
 		inset: 0;
 		width: 100%;
 		height: 100%;
+		opacity: 0;
+	}
+
+	canvas.ready {
+		opacity: 1;
+		transition: opacity 500ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		canvas.ready {
+			transition: none;
+		}
 	}
 
 	canvas.open {
