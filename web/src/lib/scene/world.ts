@@ -23,6 +23,7 @@ import { cellAt } from '#lib/grid.js';
 import { buildFault } from './fault';
 import { RADIUS, buildGlobe } from './globe';
 import { buildIsland } from './island';
+import { settle } from './dissolve';
 import { sweep } from './motion';
 import { buildShards } from './shards';
 import { RAD, latLonOf, pointOn, spin } from './sphere';
@@ -101,6 +102,10 @@ export function createWorld({ canvas, reducedMotion, onAnchors, onPick, onStats 
 	let dirty = true;
 	let previous = 0;
 	let elapsed = 0;
+	/** Arah penunjuk tetikus, -1 sampai 1. Batu menoleh sedikit mengikutinya. */
+	const lean = { x: 0, y: 0, goalX: 0, goalY: 0 };
+	/** Gerak masuk hanya dipakai bila halaman dibuka di pembuka. */
+	let arrived = reducedMotion ? 1 : 0;
 	let statFrames = 0;
 	let statStart = 0;
 
@@ -135,7 +140,7 @@ export function createWorld({ canvas, reducedMotion, onAnchors, onPick, onStats 
 		const fit = Math.max((0.74 * height) / space.w, (0.5 * height) / space.h) / reach;
 		const near = RADIUS * 0.913 + fit / view.zoom;
 		const globeView = sweep(2.35, 2.9, t);
-		const distance = mix(story * (1 + 0.17 * opened), near, data);
+		const distance = mix(story * (1 + (width > 800 ? 0.17 : 0.34) * opened), near, data);
 		const aside = width > 800 ? 0.35 * opened : 0;
 
 		camera.position.set(aside, mix(0.85, 0, globeView), distance);
@@ -146,16 +151,19 @@ export function createWorld({ canvas, reducedMotion, onAnchors, onPick, onStats 
 		// Benda keluar dan masuk sejauh tinggi layar.
 		const travel = story * 0.64;
 		island.group.visible = t < 1.85;
-		island.open(opened ? sweep(0.2, 0.95, t) : 0);
-		island.group.rotation.y = -0.5 + elapsed * 0.05 + sweep(0, 1.2, t) * 0.9;
+		// Saat masuk, tiga lapisan yang terpisah naik dan menyatu.
+		const entry = settle(arrived);
+		island.open(Math.max(opened ? sweep(0.2, 0.95, t) : 0, 0.6 * (1 - entry)), elapsed);
+		island.group.rotation.y = -0.5 + elapsed * 0.05 + sweep(0, 1.2, t) * 0.9 - 0.9 * (1 - entry) + lean.x * 0.14;
+		island.group.rotation.x = lean.y * 0.05 * (1 - opened);
 		// Melayang pelan: periode 6 detik, beberapa piksel saja.
 		const float = Math.sin((elapsed * Math.PI) / 3) * 0.015;
-		island.group.position.y = float + sweep(1.2, 1.85, t) * travel;
+		island.group.position.y = float + sweep(1.2, 1.85, t) * travel - 0.8 * (1 - entry);
 
 		const gone = sweep(2.38, 2.6, t);
 		fault.group.visible = t > 1.2 && gone < 1;
 		fault.group.position.y = -0.3 - (1 - sweep(1.25, 1.85, t)) * travel + float;
-		fault.group.rotation.set(0.12, -0.42 + 0.14 * (t - 2), 0);
+		fault.group.rotation.set(0.12 + lean.y * 0.04, -0.42 + 0.14 * (t - 2) + lean.x * 0.1, 0);
 		fault.group.scale.setScalar(Math.max(1 - gone, 0.001));
 		fault.move(sweep(1.6, 1.9, t), sweep(1.92, 2, t));
 	}
@@ -196,6 +204,10 @@ export function createWorld({ canvas, reducedMotion, onAnchors, onPick, onStats 
 		// Globe yang diam tidak perlu digambar ulang, kecuali saat mengukur.
 		if (moving || dirty || shown < 2.4 || onStats) {
 			elapsed += delta;
+			arrived = time > 0.3 ? 1 : Math.min(arrived + delta / 1.8, 1);
+			const follow = 1 - Math.exp(-delta * 4);
+			lean.x += (lean.goalX - lean.x) * follow;
+			lean.y += (lean.goalY - lean.y) * follow;
 			shown += (time - shown) * (1 - Math.exp(-delta * 9));
 			if (Math.abs(time - shown) < 1e-4) shown = time;
 			const ease = 1 - Math.exp(-delta * 8);
@@ -264,6 +276,13 @@ export function createWorld({ canvas, reducedMotion, onAnchors, onPick, onStats 
 	function unspin(point: [number, number, number]) {
 		return spin(spin(point, -view.lat, 0), 0, -view.lon);
 	}
+
+	function onLean(event: PointerEvent): void {
+		if (event.pointerType !== 'mouse') return;
+		lean.goalX = (event.clientX / innerWidth) * 2 - 1;
+		lean.goalY = (event.clientY / innerHeight) * 2 - 1;
+	}
+	if (!reducedMotion) addEventListener('pointermove', onLean, { passive: true });
 
 	const interactive = () => time > 3.7;
 	const pointers = new Map<number, { x: number; y: number }>();
@@ -366,6 +385,7 @@ export function createWorld({ canvas, reducedMotion, onAnchors, onPick, onStats 
 			resizeObserver.disconnect();
 			visibility.disconnect();
 			document.removeEventListener('visibilitychange', updateLoop);
+			removeEventListener('pointermove', onLean);
 			canvas.removeEventListener('pointerdown', onDown);
 			canvas.removeEventListener('pointermove', onMove);
 			canvas.removeEventListener('pointerup', onUp);

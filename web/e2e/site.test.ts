@@ -7,6 +7,8 @@ test.beforeEach(({ page }) => mockApi(page));
 const tableRows = (page: Page) => page.locator('tbody tr');
 
 test.describe('W-10: axe tanpa pelanggaran', () => {
+	// Tabel 912 baris membuat axe butuh 20 sampai 30 detik per halaman.
+	test.describe.configure({ timeout: 60_000 });
 	for (const path of ['/', '/peta', '/metode', '/en', '/en/map', '/en/method']) {
 		for (const width of [1280, 375]) {
 			test(`${path} pada ${width} px`, async ({ page }) => {
@@ -91,7 +93,7 @@ test('W-8: gerak dikurangi tidak menjalankan animasi', async ({ page }) => {
 	await page.goto('/');
 	await expect(page.locator('.note').first()).toBeAttached();
 	await page.waitForTimeout(1500);
-	const shot = () => page.locator('canvas').screenshot();
+	const shot = () => page.locator('.stage canvas').screenshot();
 	const first = await shot();
 	await page.waitForTimeout(700);
 	expect((await shot()).equals(first)).toBe(true);
@@ -103,10 +105,42 @@ test('W-8: gerak dikurangi tidak menjalankan animasi', async ({ page }) => {
 	expect(await anchor()).toBe(before);
 });
 
+/** Jumlah piksel berisi di kanvas butiran judul. */
+const grains = (page: Page) =>
+	page.locator('.title canvas').evaluate((node) => {
+		const canvas = node as HTMLCanvasElement;
+		if (!canvas.width || !canvas.height) return 0;
+		const { data } = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height);
+		return data.filter((value, i) => i % 4 === 3 && value > 0).length;
+	});
+
+test('W-12: judul larut saat digulir, tetap terbaca, dan utuh lagi', async ({ page }) => {
+	await page.goto('/');
+	const title = page.getByRole('heading', { level: 1, name: 'Di bawah kita, bumi tidak pernah diam.' });
+	await expect(page.locator('.note').first()).toBeAttached();
+	expect(await grains(page)).toBe(0);
+	await page.evaluate(() => scrollTo(0, innerHeight * 0.2));
+	await expect.poll(() => grains(page)).toBeGreaterThan(500);
+	await expect(title).toHaveCount(1);
+	await page.evaluate(() => scrollTo(0, 0));
+	await expect.poll(() => grains(page)).toBe(0);
+});
+
+test('W-12: gerak dikurangi tidak memakai butiran dan tidak menahan teks', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto('/');
+	await expect(page.locator('.note').first()).toBeAttached();
+	await page.evaluate(() => scrollTo(0, innerHeight * 0.2));
+	await page.waitForTimeout(300);
+	expect(await grains(page)).toBe(0);
+	const method = page.locator('#cara p').first();
+	expect(await method.evaluate((node) => getComputedStyle(node).opacity)).toBe('1');
+});
+
 test('W-11: meninggalkan halaman melepas konteks WebGL', async ({ page }) => {
 	await page.goto('/');
 	await expect(page.locator('.note').first()).toBeAttached();
-	const canvas = await page.locator('canvas').elementHandle();
+	const canvas = await page.locator('.stage canvas').elementHandle();
 	await page.locator('header').getByRole('link', { name: 'Metode' }).click();
 	await expect(page).toHaveURL('/metode');
 	const lost = () =>

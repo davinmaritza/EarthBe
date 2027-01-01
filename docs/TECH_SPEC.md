@@ -293,11 +293,11 @@ Diukur 2 Januari 2027 di laptop pengembang dari build produksi:
 
 | Yang diukur | Hasil | Batas |
 |---|---|---|
-| LCP `/`, median 5 kali | 1,1 detik | 2,5 detik |
+| LCP `/`, median 5 kali | 1,0 detik | 2,5 detik |
 | LCP `/metode`, median 5 kali | 1,0 detik | 2,5 detik |
-| JavaScript awal | 58 KB gzip | 100 KB |
+| JavaScript awal | 59 KB gzip | 100 KB |
 | Modul 3D dan garis pantai | 196 KB gzip | 300 KB |
-| Cerita dan globe, 1440 × 900 | 58 dan 60 fps | 60 fps |
+| Cerita dan globe, 1440 × 900 | 57 dan 60 fps | 60 fps |
 | API, p95 dari 100 permintaan | 10 ms | 50 ms |
 | Memori API setelah 6 menit | 26 MB | 100 MB |
 

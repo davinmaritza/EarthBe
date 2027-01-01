@@ -27,7 +27,15 @@ Satu kanvas 3D menetap di belakang konten. Scroll menggerakkan kamera dan bentuk
 | 6 | Metode | Globe mengecil ke samping | Ringkasan cara kerja dan skor |
 | 7 | Siaga | Kanvas berhenti | Langkah kesiapan dan tautan BMKG |
 
-Judul pembuka retak mengikuti garis patahan saat bagian 2 dimulai. Teks aslinya tetap ada di HTML dan bisa dibaca pembaca layar.
+Judul pembuka larut menjadi butiran tanah yang terbang ke arah batu saat pengunjung mulai menggulir, dan utuh lagi saat digulir balik. Teks aslinya tetap ada di HTML dan bisa dibaca pembaca layar.
+
+Gerak lain di cerita:
+
+- Saat halaman dibuka, kata-kata judul naik dari balik garis dan tiga lapisan batu menyatu.
+- Judul tiap bagian naik kata demi kata, lalu paragrafnya menyusul. Gerak ini berjalan satu kali.
+- Garis anotasi menjalar dari batu sebelum teksnya muncul.
+- Kerikil melayang di celah lapisan yang terbuka.
+- Batu menoleh sedikit ke arah tetikus.
 
 Bagian 1 sampai 5 sudah dibuat. Bagian 6 dan 7 baru berupa teks tanpa gerak globe.
 

@@ -3,9 +3,12 @@
 	import Explore from '#lib/components/Explore.svelte';
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
 	import Stage from '#lib/components/Stage.svelte';
+	import Title from '#lib/components/Title.svelte';
+	import Words from '#lib/components/Words.svelte';
 	import { startExplore } from '#lib/data.js';
 	import { decimal, whole } from '#lib/format.js';
 	import { paths, texts, type Locale } from '#lib/i18n/index.js';
+	import { reveal } from '#lib/reveal.js';
 	import { storyTime, sweep } from '#lib/scene/motion.js';
 	import type { Anchor, World } from '#lib/scene/world.js';
 
@@ -72,7 +75,7 @@
 
 			<div class={['notes', { open: time > 0.55 && time < 1.3 }]} aria-hidden="true">
 				{#each anchors as anchor, i (i)}
-					<p class="note" style:transform="translate({anchor.x}px, {anchor.y}px)">
+					<p class="note" style:--i={i} style:transform="translate({anchor.x}px, {anchor.y}px)">
 						<span><b>{t.notes[i].title}</b>{t.notes[i].detail}</span>
 					</p>
 				{/each}
@@ -80,15 +83,15 @@
 		</div>
 
 		<section class="opening" id="pembuka">
-			<div style:opacity={fade(0)}>
-				<h1>{t.opening}</h1>
-				<p class="lead">{t.lead}</p>
+			<div>
+				<Title text={t.opening} progress={Math.min(Math.max((time - 0.015) / 0.23, 0), 1)} />
+				<p class="lead" style:opacity={fade(0)}>{t.lead}</p>
 			</div>
 		</section>
 
 		<section class="side">
-			<div style:opacity={fade(1)}>
-				<h2>{t.split}</h2>
+			<div {@attach reveal} style:opacity={fade(1)}>
+				<h2><Words text={t.split} /></h2>
 				<p>{t.splitBody}</p>
 				<dl>
 					{#each t.notes as note (note.title)}
@@ -100,17 +103,15 @@
 		</section>
 
 		<section class="side">
-			<div style:opacity={fade(2)}>
-				<h2>{t.fault}</h2>
+			<div {@attach reveal} style:opacity={fade(2)}>
+				<h2><Words text={t.fault} /></h2>
 				<p>{t.faultBody}</p>
 			</div>
 		</section>
 
 		<section class="side night-text">
-			<div style:opacity={fade(3)}>
-				<h2>
-					{t.merge(recorded ? whole(recorded, locale) : null)}
-				</h2>
+			<div {@attach reveal} style:opacity={fade(3)}>
+				<h2><Words text={t.merge(recorded ? whole(recorded, locale) : null)} /></h2>
 				<p>{t.mergeBody}</p>
 			</div>
 		</section>
@@ -126,8 +127,8 @@
 		</section>
 	</div>
 
-	<section class="method" id="cara">
-		<h2>{t.method}</h2>
+	<section class="method" id="cara" {@attach reveal}>
+		<h2><Words text={t.method} /></h2>
 		<div class="columns">
 			<p>{t.methodBody}</p>
 			<p>
@@ -138,10 +139,10 @@
 		<p class="more"><a href={paths[locale].method}>{t.methodLink}</a></p>
 	</section>
 
-	<section class="ready">
-		<h2>{t.ready}</h2>
+	<section class="ready" {@attach reveal}>
+		<h2><Words text={t.ready} /></h2>
 		<ul>
-			{#each t.readyList as item (item)}<li>{item}</li>{/each}
+			{#each t.readyList as item, i (item)}<li style:--i={i}>{item}</li>{/each}
 		</ul>
 		<p>
 			{t.official}
@@ -157,6 +158,8 @@
 <style>
 	.story {
 		position: relative;
+		/* Butiran judul boleh melewati tepi layar tanpa menambah lebar halaman. */
+		overflow-x: clip;
 		background: color-mix(in oklab, var(--basalt) var(--night), var(--paper));
 	}
 
@@ -172,12 +175,6 @@
 		position: absolute;
 		inset: 0;
 		pointer-events: none;
-		opacity: 0;
-		transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
-	}
-
-	.notes.open {
-		opacity: 1;
 	}
 
 	.note {
@@ -194,6 +191,14 @@
 		padding-left: 2.25rem;
 		color: var(--ink-muted);
 		transform: translateY(-0.55rem);
+		opacity: 0;
+		transition: opacity 300ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	/* Garisnya menjalar dari batu, lalu teksnya menyusul. */
+	.open .note span {
+		opacity: 1;
+		transition: opacity 500ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 140ms + 180ms);
 	}
 
 	.note span::before {
@@ -203,6 +208,13 @@
 		left: 0;
 		width: 1.75rem;
 		border-top: 1px solid var(--line-strong);
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 140ms + 180ms);
+	}
+
+	.open .note span::before {
+		transform: none;
 	}
 
 	.note b {
@@ -247,10 +259,31 @@
 		padding: 0;
 	}
 
-	h1 {
-		max-width: 6.3em;
-		font-size: var(--text-hero);
-		line-height: 0.95;
+	/* Paragraf menyusul judulnya. */
+	section p,
+	section li {
+		transition:
+			opacity 700ms cubic-bezier(0.16, 1, 0.3, 1) calc(260ms + var(--i, 0) * 60ms),
+			transform 900ms cubic-bezier(0.16, 1, 0.3, 1) calc(260ms + var(--i, 0) * 60ms);
+	}
+
+	:global(.waiting) p,
+	:global(.waiting) li {
+		opacity: 0;
+		transform: translateY(1.25rem);
+		transition: none;
+	}
+
+	section .lead {
+		animation: follow 900ms cubic-bezier(0.16, 1, 0.3, 1) 480ms backwards;
+		transition: none;
+	}
+
+	@keyframes follow {
+		from {
+			opacity: 0;
+			transform: translateY(1.25rem);
+		}
 	}
 
 	.lead {
@@ -373,8 +406,22 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.notes {
+		.note span,
+		.open .note span,
+		.note span::before,
+		section p,
+		section li {
 			transition: none;
+		}
+
+		:global(.waiting) p,
+		:global(.waiting) li {
+			opacity: 1;
+			transform: none;
+		}
+
+		section .lead {
+			animation: none;
 		}
 	}
 </style>
