@@ -20,6 +20,8 @@ Data BMKG belum dipakai. Syaratnya dicatat di [docs/PROJECT-DESIGN.md](docs/PROJ
 | Schibsted Grotesk | SIL Open Font License 1.1 |
 | JetBrains Mono | SIL Open Font License 1.1 |
 
+Nama EarthBe di logo dibuat dari bentuk huruf Source Serif 4. Lambangnya digambar untuk proyek ini.
+
 ## Pustaka yang ikut ke situs
 
 | Pustaka | Lisensi |

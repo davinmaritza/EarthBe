@@ -67,6 +67,21 @@ test('W-9: alur peta selesai dengan keyboard saja', async ({ page }) => {
 	await expect(tableRows(page).first()).toContainText('7,0%');
 });
 
+test('logo: ikon tab dan aplikasi milik EarthBe, dan lambang tampil di menu', async ({ page }) => {
+	await page.goto('/en');
+	const brand = page.locator('header').getByRole('link', { name: 'EarthBe', exact: true });
+	await expect(brand.locator('svg')).toBeVisible();
+	const links = page.locator('link[rel~=icon], link[rel=apple-touch-icon], link[rel=manifest]');
+	const urls = await links.evaluateAll((nodes) => nodes.map((n) => (n as HTMLLinkElement).href));
+	expect(urls).toHaveLength(4);
+	const manifest = await (await page.request.get('/site.webmanifest')).json();
+	for (const url of [...urls, ...manifest.icons.map((icon: { src: string }) => icon.src)]) {
+		const response = await page.request.get(url);
+		expect(response.status(), url).toBe(200);
+		expect((await response.body()).includes('svelte'), url).toBe(false);
+	}
+});
+
 test('pilihan bahasa membuka halaman yang sama', async ({ page }) => {
 	await page.goto('/metode');
 	await page.getByRole('link', { name: 'EN' }).click();
