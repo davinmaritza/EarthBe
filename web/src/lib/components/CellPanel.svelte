@@ -20,7 +20,7 @@
 		<header>
 			<div>
 				<h3 id="judul-detail" tabindex="-1" bind:this={heading}>
-					{nearestPlace(bounds.south + 0.5, bounds.west + 0.5, locale)}
+					{explore.place ?? nearestPlace(bounds.south + 0.5, bounds.west + 0.5, locale)}
 				</h3>
 				<p class="mono">{boundsText(bounds, locale)}</p>
 			</div>
@@ -39,6 +39,10 @@
 			<p>{t.forecastFailed}</p>
 		{:else}
 			<p>{texts[locale].explore.loadingForecast}</p>
+		{/if}
+
+		{#if explore.place}
+			<p>{t.wider(explore.place)}</p>
 		{/if}
 
 		<dl>

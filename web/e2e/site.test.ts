@@ -122,6 +122,50 @@ test.describe('tanpa JavaScript', () => {
 	});
 });
 
+test('cari kota: ketik, pilih dengan keyboard, lalu panel menyebut kotanya', async ({ page }) => {
+	await page.goto('/peta');
+	const box = page.getByRole('combobox', { name: 'Cari kota atau kabupaten' });
+	await box.fill('bogor');
+	const options = page.getByRole('option');
+	await expect(options.first()).toContainText('Kota Bogor');
+	const { violations } = await new AxeBuilder({ page }).include('.search').analyze();
+	expect(violations.map(({ id }) => id)).toEqual([]);
+
+	await page.keyboard.press('ArrowDown');
+	await expect(options.nth(1)).toHaveAttribute('aria-selected', 'true');
+	await page.keyboard.press('ArrowUp');
+	await page.keyboard.press('Enter');
+	await expect(options).toHaveCount(0);
+	await expect(page.locator('.panel h3')).toHaveText('Kota Bogor');
+	await expect(page.locator('.panel h3')).toBeFocused();
+	await expect(page.locator('.panel')).toContainText('bukan hanya Kota Bogor');
+	await expect(page).toHaveURL('/peta?cell=r05c12');
+
+	// Menutup panel mengembalikan fokus ke pencarian.
+	await page.keyboard.press('Escape');
+	await expect(box).toBeFocused();
+
+	// Kota lain di sel yang sama tetap mengganti judul panel.
+	await box.fill('depok');
+	await options.first().click();
+	await expect(page.locator('.panel h3')).toHaveText('Kota Depok');
+});
+
+test('cari kota: tidak ada hasil, dan Esc menutup daftar tanpa menutup panel', async ({ page }) => {
+	await page.setViewportSize({ width: 375, height: 800 });
+	await page.goto('/en/map?cell=r05c12');
+	await expect(page.locator('.panel')).toBeVisible();
+	await page.keyboard.press('Escape');
+	const box = page.getByRole('combobox', { name: 'Find a city or regency' });
+	await box.fill('zzzz');
+	await expect(page.locator('.search [role=status]')).toHaveText('No place found. Check the spelling.');
+	await box.fill('solo');
+	await expect(page.getByRole('option').first()).toContainText('Surakarta City');
+	await page.keyboard.press('Escape');
+	await expect(page.getByRole('option')).toHaveCount(0);
+	await expect(box).toHaveValue('solo');
+});
+
 test('peta 2D: pilih sel, perbesar, dan kembali ke globe', async ({ page }) => {
 	await page.goto('/peta');
 	await page.getByRole('button', { name: 'Peta 2D' }).click();

@@ -124,6 +124,7 @@ Pasangan itu mencakup sel sepi, sel aktif, pojok grid, dan masa setelah gempa be
 | W-11 | Keluar dari halaman utama melepas semua sumber daya WebGL | NFR-2 |
 | W-12 | Judul larut saat digulir, tetap terbaca pembaca layar, dan diam bila gerak dikurangi | FR-8 |
 | W-12 | `source: "climatology"` tidak pernah tampil berlabel AI | FR-6 |
+| W-14 | Pencarian menemukan kota, kabupaten, dan provinsi, lalu panel menyebut kota yang dipilih | FR-11 |
 | W-13 | Teks situs tidak memuat frasa terlarang dari design system | FR-6 |
 
 ## 4. Pengukuran

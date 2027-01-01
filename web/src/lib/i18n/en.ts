@@ -113,7 +113,16 @@ export const en: Texts = {
 		added: (count) => `${count} new ${count === 1 ? 'earthquake' : 'earthquakes'} in the list.`
 	},
 
+	search: {
+		label: 'Find a city or regency',
+		example: 'For example, Bogor',
+		loading: 'Loading the city list…',
+		none: 'No place found. Check the spelling.',
+		failed: 'The city list could not be loaded. Type again to retry.'
+	},
+
 	panel: {
+		wider: (place) => `This number covers a box about 110 km wide, not only ${place}.`,
 		close: 'Close cell details',
 		chance: (horizon) => `probability of at least one M5+ earthquake within ${horizon} days`,
 		forecastFailed: 'The probability could not be loaded.',

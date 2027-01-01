@@ -22,6 +22,8 @@ export class ExploreState {
 
 	cellId = $state<string | null>(null);
 	eventId = $state<string | null>(null);
+	/** Nama kota yang dicari pengunjung, supaya panel menyebut kota itu. */
+	place = $state<string | null>(null);
 	detail = $state.raw<CellDetail | null>(null);
 	detailFailed = $state(false);
 	/** Kalimat untuk pembaca layar saat ada gempa baru. */
@@ -77,9 +79,14 @@ export class ExploreState {
 	}
 
 	/** Detail sel dimuat terpisah karena peluangnya sudah ada di peta. */
-	async select(cellId: string | null, eventId: string | null = null): Promise<void> {
+	async select(
+		cellId: string | null,
+		eventId: string | null = null,
+		place: string | null = null
+	): Promise<void> {
 		this.cellId = cellId;
 		this.eventId = eventId;
+		this.place = place;
 		this.detail = null;
 		this.detailFailed = false;
 		if (!cellId) return;

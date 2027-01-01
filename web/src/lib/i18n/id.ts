@@ -112,7 +112,17 @@ export const id = {
 		added: (count: number) => `${count} gempa baru di daftar.`
 	},
 
+	search: {
+		label: 'Cari kota atau kabupaten',
+		example: 'Misalnya Bogor',
+		loading: 'Memuat daftar kota…',
+		none: 'Tidak ditemukan. Periksa ejaannya.',
+		failed: 'Daftar kota tidak bisa dimuat. Ketik lagi untuk mencoba.'
+	},
+
 	panel: {
+		wider: (place: string) =>
+			`Angka ini berlaku untuk kotak sekitar 110 km, bukan hanya ${place}.`,
 		close: 'Tutup detail sel',
 		chance: (horizon: Horizon) => `peluang minimal satu gempa M5+ dalam ${horizon} hari`,
 		forecastFailed: 'Peluang tidak bisa dimuat.',

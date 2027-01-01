@@ -7,6 +7,7 @@
 	import { SCALE_COLORS, legend } from '#lib/scale.js';
 	import CellPanel from './CellPanel.svelte';
 	import CellTable from './CellTable.svelte';
+	import CitySearch from './CitySearch.svelte';
 	import FlatMap from './FlatMap.svelte';
 
 	interface Props {
@@ -59,6 +60,14 @@
 
 <div class="explore">
 	<div class="list">
+		<CitySearch
+			{locale}
+			onchoose={(city, label, input) => {
+				opener = input;
+				explore.select(cellAt(city.lat, city.lon), null, label);
+				onfocus?.(city.lat, city.lon);
+			}}
+		/>
 		<fieldset class="tabs">
 			<legend class="sr-only">{t.lists}</legend>
 			{#each [['quakes', t.quakesTab], ['cells', t.cellsTab]] as const as [value, label] (value)}
@@ -165,7 +174,7 @@
 
 	{#if explore.cellId}
 		<div class="detail">
-			{#key explore.cellId}<CellPanel {explore} onclose={close} />{/key}
+			{#key `${explore.cellId} ${explore.place}`}<CellPanel {explore} onclose={close} />{/key}
 		</div>
 	{/if}
 
@@ -389,7 +398,7 @@
 		padding: 0 0.75rem 0 0;
 	}
 
-	label {
+	fieldset label {
 		position: relative;
 	}
 
