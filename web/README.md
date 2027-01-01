@@ -22,4 +22,6 @@ Garis pantai di `src/lib/data/coast.json` dibuat dengan `node scripts/coast.mjs`
 
 Tambahkan `?ukur` pada alamat untuk menampilkan fps dan jumlah segitiga.
 
-Gambar di README utama diambil dengan `node scripts/screenshots.mjs`.
+Gambar di README utama diambil dengan `node scripts/screenshots.mjs`. Gambar pratinjau tautan dan gambar batu di `static/` dibuat dengan `node scripts/previews.mjs`.
+
+Sel dan rentang waktu tersimpan di alamat, misalnya `/peta?cell=r05c12&days=7`, jadi tautannya bisa dibagikan. Server hosting perlu menyajikan `404.html` untuk alamat yang tidak ada.

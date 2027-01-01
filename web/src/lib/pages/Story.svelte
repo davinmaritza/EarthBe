@@ -1,16 +1,18 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import Meta from '#lib/components/Meta.svelte';
 	import Explore from '#lib/components/Explore.svelte';
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
 	import Stage from '#lib/components/Stage.svelte';
 	import Title from '#lib/components/Title.svelte';
 	import Words from '#lib/components/Words.svelte';
-	import { startExplore } from '#lib/data.js';
+	import { startExplore } from '#lib/data.svelte.js';
 	import { decimal, whole } from '#lib/format.js';
 	import { paths, texts, type Locale } from '#lib/i18n/index.js';
 	import { reveal } from '#lib/reveal.js';
 	import { storyTime, sweep } from '#lib/scene/motion.js';
 	import type { Anchor, World } from '#lib/scene/world.js';
+	import { viewQuery } from '#lib/view.js';
 
 	let { locale }: { locale: Locale } = $props();
 	// svelte-ignore state_referenced_locally
@@ -50,12 +52,18 @@
 	});
 </script>
 
-<svelte:head>
-	<title>{texts[locale].home.title}</title>
-	<meta name="description" content={texts[locale].home.description} />
-</svelte:head>
+<Meta {locale} page="home" />
 
-<SiteHeader {locale} page="home" floating night={night > 0.5} hidden={past} />
+<div style:display="contents" style:--night="{night * 100}%">
+	<SiteHeader
+		{locale}
+		page="home"
+		floating
+		night={night > 0.5}
+		hidden={past}
+		query={viewQuery(explore)}
+	/>
+</div>
 
 <main>
 	<div
@@ -65,6 +73,7 @@
 		style:--focus={night > 0.5 ? 'var(--ember)' : 'var(--magma)'}
 	>
 		<div class="stage">
+			<noscript><img src="/rock.jpg" alt="" width="680" height="640" /></noscript>
 			<Stage
 				bind:this={stage}
 				bind:world
@@ -169,6 +178,14 @@
 		height: 100vh;
 		height: 100svh;
 		overflow: hidden;
+	}
+
+	.stage img {
+		position: absolute;
+		top: 13vh;
+		right: 9vw;
+		width: auto;
+		height: 79vh;
 	}
 
 	.notes {
@@ -287,10 +304,10 @@
 	}
 
 	.lead {
-		max-width: 26rem;
+		max-width: 21em;
 		margin-top: 1.5rem;
 		color: var(--ink-muted);
-		font-size: 1.25rem;
+		font-size: clamp(1.25rem, 0.95vw, 1.75rem);
 		line-height: 1.45;
 	}
 
@@ -372,6 +389,13 @@
 		/* Tidak ada ruang di samping objek, jadi keterangan lapisan pindah ke teks. */
 		.notes {
 			display: none;
+		}
+
+		.stage img {
+			top: 4.5rem;
+			right: 10vw;
+			width: 80vw;
+			height: auto;
 		}
 
 		dl {

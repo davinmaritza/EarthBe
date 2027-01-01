@@ -82,6 +82,11 @@ const SEAS: Record<string, string> = {
 	'Timor Sea': 'Laut Timor'
 };
 
+const COUNTRIES: Record<string, string> = {
+	Philippines: 'Filipina',
+	'Papua New Guinea': 'Papua Nugini'
+};
+
 /** Menerjemahkan lokasi USGS, misalnya "248 km ESE of Biak, Indonesia". */
 export function placeName(place: string, locale: Locale): string {
 	if (!place) return texts[locale].format.noPlace;
@@ -91,7 +96,10 @@ export function placeName(place: string, locale: Locale): string {
 		.replace(/^(\d+) km ([NESW]{1,3}) of /, (all, km, direction) =>
 			direction in DIRECTIONS ? `${km} km ${DIRECTIONS[direction]} ` : all
 		)
-		.replace(/, Indonesia$/, '');
+		.replace(/, Indonesia$/, '')
+		.replace(/, ([^,]+)$/, (all, country) =>
+			country in COUNTRIES ? `, ${COUNTRIES[country]}` : all
+		);
 }
 
 export function depthClass(km: number | null, locale: Locale): string {

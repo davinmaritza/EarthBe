@@ -263,6 +263,7 @@ Respons membawa `ETag` dan `Cache-Control`: gempa 30 detik, peluang 5 menit.
 | `EARTHBE_TRUST_PROXY` | `false` | Membaca alamat klien dari `X-Forwarded-For`. Aktifkan hanya di belakang proxy sendiri |
 | `BMKG_ENABLED` | `false` | Belum didukung. Nilai `true` menghentikan server |
 | `PUBLIC_API_URL` | `http://127.0.0.1:8080` | Alamat API untuk web |
+| `PUBLIC_SITE_URL` | kosong | Alamat situs saat build, misalnya `https://contoh.id`. Wajib diisi saat rilis supaya tautan yang dibagikan punya gambar pratinjau |
 
 Nilai yang tidak sah menghentikan server saat mulai dengan pesan yang jelas. Tidak ada rahasia yang dibutuhkan versi pertama.
 

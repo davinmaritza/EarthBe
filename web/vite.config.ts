@@ -11,7 +11,8 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			adapter: adapter()
+			// Halaman untuk alamat yang tidak ada.
+			adapter: adapter({ fallback: '404.html' })
 		})
 	],
 	test: { include: ['src/**/*.test.ts'] }

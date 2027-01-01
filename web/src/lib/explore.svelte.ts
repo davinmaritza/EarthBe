@@ -1,12 +1,13 @@
 import type { Api, CellDetail, Events, Forecast, Horizon, ModelCard } from './api';
 import { texts, type Locale } from './i18n';
+import { DEFAULT_HORIZON } from './view';
 
 const FORECAST_STALE = 3 * 60 * 60 * 1000;
 const EVENTS_STALE = 15 * 60 * 1000;
 
 /** Data dan pilihan di layar peta. Pembaruan yang gagal tidak menghapus data lama. */
 export class ExploreState {
-	horizon = $state<Horizon>(30);
+	horizon = $state<Horizon>(DEFAULT_HORIZON);
 	forecasts = $state.raw<Record<Horizon, Forecast> | null>(null);
 	events = $state.raw<Events | null>(null);
 	model = $state.raw<ModelCard | null>(null);

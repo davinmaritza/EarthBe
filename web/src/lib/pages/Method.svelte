@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Meta from '#lib/components/Meta.svelte';
 	import Reliability from '#lib/components/Reliability.svelte';
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
 	import { date, decimal, percent, whole } from '#lib/format.js';
@@ -15,10 +16,7 @@
 	const highest = $derived(model.horizons[30].reliability.at(-1));
 </script>
 
-<svelte:head>
-	<title>{t.title}</title>
-	<meta name="description" content={t.description} />
-</svelte:head>
+<Meta {locale} page="method" />
 
 <SiteHeader {locale} page="method" />
 

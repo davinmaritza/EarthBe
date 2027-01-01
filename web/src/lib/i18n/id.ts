@@ -59,6 +59,15 @@ export const id = {
 		official: 'Peringatan dan informasi resmi hanya dari'
 	},
 
+	error: {
+		missing: 'Halaman ini tidak ada.',
+		missingBody: 'Alamatnya mungkin salah ketik atau sudah berubah.',
+		broken: 'Halaman ini gagal dimuat.',
+		brokenBody: 'Muat ulang halaman ini, atau buka salah satu halaman berikut.',
+		home: 'Ke beranda',
+		map: 'Buka peta'
+	},
+
 	footer: 'Data gempa: USGS. Garis pantai: Natural Earth.',
 
 	sources: { model: 'Model AI', climatology: 'Statistik jangka panjang' },
@@ -74,6 +83,8 @@ export const id = {
 		quakesHint: 'M4,5 ke atas, dari katalog USGS. Waktu dalam WIB.',
 		noQuakes: 'Belum ada gempa M4,5+ dalam setahun terakhir.',
 		loadingQuakes: 'Memuat gempa…',
+		noList: 'Daftar gempa belum tersedia.',
+		needsScript: 'Peta ini membutuhkan JavaScript.',
 		cells: 'Peluang semua sel',
 		cellsHint: (horizon: Horizon) =>
 			`Minimal satu gempa M5+ dalam ${horizon} hari. Pilih judul kolom untuk mengurutkan.`,

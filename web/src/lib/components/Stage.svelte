@@ -50,6 +50,9 @@
 						? (fps, triangles) => (stats = `${fps.toFixed(0)} fps, ${triangles} segitiga`)
 						: undefined
 				});
+				// Sel dari alamat dipilih sebelum globe ada, jadi globe diarahkan sekarang.
+				const chosen = explore.cellId && parseCell(explore.cellId);
+				if (chosen) world.focus(chosen.south + 0.5, chosen.west + 0.5);
 			})
 			.catch((error) => {
 				console.warn('Adegan 3D tidak bisa dimuat:', error);

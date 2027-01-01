@@ -1,10 +1,12 @@
 <script lang="ts">
+	import Meta from '#lib/components/Meta.svelte';
 	import Explore from '#lib/components/Explore.svelte';
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
 	import Stage from '#lib/components/Stage.svelte';
-	import { startExplore } from '#lib/data.js';
+	import { startExplore } from '#lib/data.svelte.js';
 	import { texts, type Locale } from '#lib/i18n/index.js';
 	import type { World } from '#lib/scene/world.js';
+	import { viewQuery } from '#lib/view.js';
 
 	let { locale }: { locale: Locale } = $props();
 	// svelte-ignore state_referenced_locally
@@ -15,12 +17,9 @@
 	let world = $state.raw<World>();
 </script>
 
-<svelte:head>
-	<title>{t.title}</title>
-	<meta name="description" content={t.description} />
-</svelte:head>
+<Meta {locale} page="map" />
 
-<SiteHeader {locale} page="map" floating night />
+<SiteHeader {locale} page="map" floating night query={viewQuery(explore)} />
 
 <main>
 	<h1 class="sr-only">{t.heading}</h1>
