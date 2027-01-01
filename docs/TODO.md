@@ -68,7 +68,7 @@ Kode uji seperti G-1 merujuk ke [TDD_PLAN.md](TDD_PLAN.md). Kode kebutuhan seper
 - [ ] Kesetaraan Python dan Rust: P-1, P-2
 - [ ] Model 3D akhir menggantikan bentuk prosedural
 - [ ] Pembanding ETAS dan pembaruan halaman metode
-- [ ] Pencarian kota dan provinsi (FR-11)
+- [x] Pencarian kota, kabupaten, dan provinsi (FR-11)
 - [ ] Gempa baru lewat Server-Sent Events (FR-12)
 - [ ] Rekam jejak peluang dan pembersihan run lama (FR-13)
 - [ ] Pembaca BMKG setelah izin jelas: I-7, I-8, I-9

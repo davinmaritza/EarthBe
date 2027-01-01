@@ -6,6 +6,7 @@
 |---|---|---|
 | [USGS Earthquake Catalog](https://earthquake.usgs.gov/fdsnws/event/1/) | Gempa terbaru, pelatihan, dan perhitungan peluang | Cantumkan USGS sebagai sumber |
 | [Natural Earth](https://www.naturalearthdata.com/), lewat paket `world-atlas` | Garis pantai di `web/src/lib/data/coast.json` | Domain publik. Paketnya ISC |
+| [Wikidata](https://www.wikidata.org/) | Kota dan kabupaten untuk pencarian di `web/src/lib/data/cities.json`, diambil dengan `web/scripts/cities.mjs`. Sebagian titik dikoreksi di skrip itu | CC0 |
 
 Koordinat kota di `web/src/lib/places.ts` ditulis tangan dengan ketelitian 0,1 derajat. Koordinatnya belum dicocokkan dengan sumber resmi.
 
