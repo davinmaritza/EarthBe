@@ -17,7 +17,7 @@ cd /opt/earthbe
 mkdir -p data
 chown -R 10001:10001 data models
 docker compose -f deploy/compose.yml build
-docker compose -f deploy/compose.yml run --rm -v ./data:/app/data forecast python -m earthbe_ml.catalog
+docker compose -f deploy/compose.yml run --rm forecast python -m earthbe_ml.catalog
 docker compose -f deploy/compose.yml up -d
 ```
 
