@@ -1,10 +1,16 @@
 {
 	"$schema": "https://openapi.vercel.sh/vercel.json",
 	"framework": null,
-	"buildCommand": "PUBLIC_API_URL=https://earthbe-api.seinsui.cv PUBLIC_SITE_URL=https://earthbe.seinsui.cv pnpm build",
+	"buildCommand": "PUBLIC_API_URL= PUBLIC_SITE_URL=https://earthbe.seinsui.cv pnpm build",
 	"outputDirectory": "build",
 	"cleanUrls": true,
 	"trailingSlash": false,
+	"rewrites": [
+		{
+			"source": "/api/v1/:path*",
+			"destination": "https://earthbe-api.seinsui.cv/api/v1/:path*"
+		}
+	],
 	"headers": [
 		{
 			"source": "/_app/immutable/(.*)",

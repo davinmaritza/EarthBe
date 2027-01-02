@@ -5,6 +5,8 @@
 | Situs | Vercel, folder `web` | `https://earthbe.seinsui.cv` |
 | API dan peramal | Docker di server | `https://earthbe-api.seinsui.cv`, lewat Cloudflare Tunnel |
 
+Browser meminta data ke `https://earthbe.seinsui.cv/api/v1`, lalu Vercel meneruskannya ke API. Alamat API tidak dibuka langsung oleh browser, karena sebagian penyedia internet memblokir IP Cloudflare yang dipakainya.
+
 Server tidak membuka port baru. Kalau alamatnya berubah, ubah `web/vercel.json` dan `EARTHBE_ALLOWED_ORIGIN` di `compose.yml`.
 
 ## Pertama kali
