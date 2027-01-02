@@ -14,6 +14,8 @@
 ![Svelte](https://img.shields.io/badge/web-SvelteKit-f0803c)
 ![Three.js](https://img.shields.io/badge/3D-Three.js-211d18)
 
+[Live site](https://earthbe.seinsui.cv) · [Demo video (71 s)](https://earthbe.seinsui.cv/demo.mp4)
+
 ![EarthBe opening screen: a floating block of earth beside the words "Beneath us, the earth is never still."](docs/images/story.jpg)
 
 </div>
